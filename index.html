@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GINIA · Virginia Rusu</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="GINIA — cântăreață și compozitoare. Virginia Rusu — actriță.">
+<style>
+  :root{--bg:#0c0c0d;--card:#151516;--line:rgba(255,255,255,.1);--text:#f2f2f0;--mute:#9a9a96;--acc:#e8c9a0;--serif:Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:rgba(12,12,13,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .logo{font:600 15px var(--sans);letter-spacing:.02em}
+  nav{display:flex;gap:26px;font-size:14px;color:var(--mute)}
+  nav a:hover{color:var(--text)}
+  .lang{font-size:13px;color:var(--mute)}
+  .lang button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:2px 4px}
+  .lang button.on{color:var(--text)}
+  @media(max-width:860px){nav{display:none}}
+  /* разделённый первый экран */
+  .hero{display:grid;grid-template-columns:1fr 1fr;min-height:100svh}
+  .half{position:relative;display:flex;align-items:flex-end;padding:0 clamp(24px,5vw,64px) clamp(48px,9vh,96px);overflow:hidden;isolation:isolate}
+  .half .bgimg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 22%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .half::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(0,0,0,.42);transition:background .4s}
+  .half:hover::after{background:rgba(0,0,0,.2)}
+  .half:hover .bgimg{transform:scale(1.03)}
+  .half.act::after{background:rgba(0,0,0,.34)}
+  .half h1{font:400 clamp(44px,7vw,92px)/1 var(--serif);letter-spacing:-.02em}
+  .half small{display:block;margin-bottom:14px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+  .half p{margin-top:14px;color:#d9d9d5;max-width:30ch}
+  .half .go{display:inline-block;margin-top:22px;font-size:15px;border-bottom:1px solid var(--acc);padding-bottom:3px}
+  @media(max-width:760px){.hero{grid-template-columns:1fr}.half{min-height:62svh}}
+  section{padding:clamp(72px,12vw,140px) 0;border-top:1px solid var(--line)}
+  h2{font:400 clamp(34px,5vw,56px)/1.05 var(--serif);letter-spacing:-.02em;margin-bottom:36px}
+  h3{font:600 13px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:42px 0 14px}
+  .lead{font:italic 400 clamp(20px,2.4vw,26px)/1.45 var(--serif);max-width:34ch;margin-bottom:40px;color:#e6e4df}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px)}
+  @media(max-width:760px){.cols{grid-template-columns:1fr}}
+  p+p{margin-top:16px}
+  .muted{color:var(--mute)}
+  .row{display:grid;grid-template-columns:72px 1fr;gap:6px 18px;padding:15px 0;border-bottom:1px solid var(--line)}
+  .row b{font-weight:600}
+  .row span.y{color:var(--mute);font-size:14px;padding-top:2px}
+  .row em{display:block;font-style:normal;color:var(--mute);font-size:15px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-block;padding:11px 22px;border-radius:980px;border:1px solid var(--line);font-size:15px;transition:border-color .2s,background .2s}
+  .btn:hover{border-color:rgba(255,255,255,.4)}
+  .btn.main{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .btn.off{opacity:.45;pointer-events:none}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:760px){.grid3{grid-template-columns:1fr}}
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .shots div{aspect-ratio:4/5;border-radius:12px;background:var(--card);border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px;overflow:hidden}
+  .shots img{width:100%;height:100%;object-fit:cover}
+  .shots.one{grid-template-columns:minmax(0,420px)}
+  @media(max-width:560px){.shots{grid-template-columns:1fr 1fr}}
+  .stat{display:grid;grid-template-columns:150px 1fr;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+  .stat span:first-child{color:var(--mute)}
+  .note{font-size:14px;color:var(--mute);margin-top:18px}
+  form{display:grid;gap:14px;max-width:520px}
+  input,textarea,select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--text);font:inherit;padding:13px 15px}
+  textarea{min-height:130px;resize:vertical}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);outline-offset:1px}
+  footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#top">GINIA · Virginia Rusu</a>
+  <nav>
+    <a href="#bio" data-ro="Bio" data-en="Bio">Bio</a>
+    <a href="#music" data-ro="Muzică" data-en="Music">Muzică</a>
+    <a href="#acting" data-ro="Actorie" data-en="Acting">Actorie</a>
+    <a href="#live" data-ro="Concerte" data-en="Live">Concerte</a>
+    <a href="#merch" data-ro="Merch" data-en="Merch">Merch</a>
+    <a href="#press" data-ro="Presă" data-en="Press">Presă</a>
+    <a href="#contact" data-ro="Contact" data-en="Contact">Contact</a>
+  </nav>
+  <div class="lang"><button class="on" data-l="ro">RO</button>|<button data-l="en">EN</button></div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <a class="half" href="#music">
+      <img class="bgimg" src="img/photo1.jpg" alt="GINIA">
+      <div>
+        <small data-ro="Muzică" data-en="Music">Muzică</small>
+        <h1>GINIA</h1>
+        <p data-ro="Cântăreață și compozitoare. Peste 15 piese lansate." data-en="Singer and songwriter. Over 15 released songs.">Cântăreață și compozitoare. Peste 15 piese lansate.</p>
+        <span class="go" data-ro="Ascultă" data-en="Listen">Ascultă</span>
+      </div>
+    </a>
+    <a class="half act" href="#acting">
+      <img class="bgimg" src="img/acting.jpg" alt="Virginia Rusu" style="object-position:center 18%">
+      <div>
+        <small data-ro="Actorie" data-en="Acting">Actorie</small>
+        <h1>Virginia Rusu</h1>
+        <p data-ro="Actriță. Teatru, film, televiziune." data-en="Actress. Theatre, film, television.">Actriță. Teatru, film, televiziune.</p>
+        <span class="go" data-ro="Portofoliu" data-en="Portfolio">Portofoliu</span>
+      </div>
+    </a>
+  </div>
+
+  <section id="bio"><div class="wrap reveal">
+    <h2>Bio</h2>
+    <p class="lead" data-ro="Fire artistică, boemă și zâmbitoare." data-en="Artistic, bohemian and always smiling.">Fire artistică, boemă și zâmbitoare.</p>
+    <div class="cols">
+      <div>
+        <h3 data-ro="Muzică" data-en="Music" style="margin-top:0">Muzică</h3>
+        <p data-ro="GINIA este cântăreață și compozitoare din Republica Moldova. A devenit cunoscută în 2020, după piesa „La La La”, lansată în colaborare cu Spoială Brothers și Famous Production. Au urmat „Stelele”, „Hola, senorita” și „Dans lunatic”. Cea mai recentă piesă este „Cel mai singur dintre pământeni”, compusă împreună cu The Motans, în colaborare cu Global Records. Pe YouTube și TikTok, GINIA are o comunitate de peste 100 de mii de urmăritori." data-en="GINIA is a singer and songwriter from the Republic of Moldova. She became known in 2020 with “La La La”, released with Spoială Brothers and Famous Production, followed by “Stelele”, “Hola, senorita” and “Dans lunatic”. Her latest single, “Cel mai singur dintre pământeni”, was co-written with The Motans and released with Global Records. She has a community of over 100,000 followers on TikTok.">GINIA este cântăreață și compozitoare din Republica Moldova. A devenit cunoscută în 2020, după piesa „La La La”, lansată în colaborare cu Spoială Brothers și Famous Production. Au urmat „Stelele”, „Hola, senorita” și „Dans lunatic”. Cea mai recentă piesă este „Cel mai singur dintre pământeni”, compusă împreună cu The Motans, în colaborare cu Global Records. Pe YouTube și TikTok, GINIA are o comunitate de peste 100 de mii de urmăritori.</p>
+      </div>
+      <div>
+        <h3 data-ro="Actorie" data-en="Acting" style="margin-top:0">Actorie</h3>
+        <p data-ro="Virginia Rusu studiază actoria la UNATC „I.L. Caragiale” din București (2022–2026). A jucat în teatru (Yom Kippur, Faust la Opera Națională București), în mai multe scurtmetraje și a apărut la Pro TV, în Vocea României și Românii au talent." data-en="Virginia Rusu studies acting at UNATC “I.L. Caragiale” in Bucharest (2022–2026). She has performed in theatre (Yom Kippur, Faust at the Bucharest National Opera), in several short films, and appeared on Pro TV in The Voice of Romania and Romania’s Got Talent.">Virginia Rusu studiază actoria la UNATC „I.L. Caragiale” din București (2022–2026). A jucat în teatru (Yom Kippur, Faust la Opera Națională București), în mai multe scurtmetraje și a apărut la Pro TV, în Vocea României și Românii au talent.</p>
+      </div>
+    </div>
+    <div class="btns">
+      <a class="btn" href="https://instagram.com/ginia_official" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div></section>
+
+  <section id="music"><div class="wrap reveal">
+    <h2 data-ro="Muzică" data-en="Music">Muzică</h2>
+    <div class="grid3">
+      <div class="card"><b>La La La</b><p class="muted" data-ro="2020 · Spoială Brothers, Famous Production" data-en="2020 · Spoială Brothers, Famous Production">2020 · Spoială Brothers, Famous Production</p></div>
+      <div class="card"><b>Dans lunatic</b><p class="muted" data-ro="Scrisă la început de drum" data-en="Written early in her career">Scrisă la început de drum</p></div>
+      <div class="card"><b>Cel mai singur dintre pământeni</b><p class="muted">Global Records · The Motans</p></div>
+    </div>
+    <h3 data-ro="Artist & Editorial" data-en="Artist & Editorial">Artist & Editorial</h3>
+    <div class="shots one"><div><img src="img/photo1.jpg" alt="GINIA" loading="lazy"></div></div>
+  </div></section>
+
+  <section id="acting"><div class="wrap reveal">
+    <h2 data-ro="Actorie" data-en="Acting">Actorie</h2>
+    <div class="cols">
+      <div>
+        <h3 data-ro="Teatru" data-en="Theatre" style="margin-top:0">Teatru</h3>
+        <div class="row"><span class="y">2025</span><div><b>Yom Kippur</b><em>Hanna Azoulay-Hasfari · UNATC · Fanny</em></div></div>
+        <div class="row"><span class="y">2025</span><div><b>Faust</b><em>Alexandru Tocilescu · Opera Națională București</em></div></div>
+        <h3 data-ro="Film" data-en="Film">Film</h3>
+        <div class="row"><span class="y">2025</span><div><b>Eu contez</b><em>Alina Șerban · Studenta</em></div></div>
+        <div class="row"><span class="y">2025</span><div><b>Lumina</b><em>Marian Crișan · Second Assistant Director</em></div></div>
+        <div class="row"><span class="y">2025</span><div><b>O după-amiază oarecare</b><em>Alexandru Spătaru · Simona</em></div></div>
+        <div class="row"><span class="y">2024</span><div><b>Drumul spre casă</b><em>Marian Farcuț · Polițista</em></div></div>
+        <div class="row"><span class="y">2023</span><div><b>Piatră, foarfecă, hârtie</b><em>Adrian Sitaru · Katerina</em></div></div>
+        <h3 data-ro="Televiziune" data-en="Television">Televiziune</h3>
+        <div class="row"><span class="y">2026</span><div><b>Vocea României</b><em>Pro TV</em></div></div>
+        <div class="row"><span class="y">2024</span><div><b>Românii au talent</b><em>Pro TV</em></div></div>
+      </div>
+      <div>
+        <h3 data-ro="Fișă de casting" data-en="Casting card" style="margin-top:0">Fișă de casting</h3>
+        <div class="stat"><span data-ro="Vârstă" data-en="Age">Vârstă</span><span>24</span></div>
+        <div class="stat"><span data-ro="Înălțime" data-en="Height">Înălțime</span><span>180 cm</span></div>
+        <div class="stat"><span data-ro="Ochi" data-en="Eyes">Ochi</span><span data-ro="căprui" data-en="brown">căprui</span></div>
+        <div class="stat"><span data-ro="Păr" data-en="Hair">Păr</span><span data-ro="blond închis" data-en="dark blonde">blond închis</span></div>
+        <div class="stat"><span data-ro="Limbi" data-en="Languages">Limbi</span><span data-ro="română, rusă (nativ) · engleză C1 · franceză B1" data-en="Romanian, Russian (native) · English C1 · French B1">română, rusă (nativ) · engleză C1 · franceză B1</span></div>
+        <div class="stat"><span data-ro="Abilități" data-en="Skills">Abilități</span><span data-ro="canto (operă, jazz, estradă, popular), chitară, pian, compoziție muzicală" data-en="singing (opera, jazz, pop, folk), guitar, piano, music composition">canto (operă, jazz, estradă, popular), chitară, pian, compoziție muzicală</span></div>
+        <div class="stat"><span data-ro="Permis" data-en="Licence">Permis</span><span data-ro="categoria B" data-en="category B">categoria B</span></div>
+        </div>
+    </div>
+  </div></section>
+
+  <section id="live"><div class="wrap reveal">
+    <h2 data-ro="Concerte" data-en="Live">Concerte</h2>
+    <div id="shows"></div>
+    <div class="card muted" id="noshows" data-ro="Momentan nu sunt concerte programate. Datele noi apar aici." data-en="No upcoming shows right now. New dates will appear here.">Momentan nu sunt concerte programate. Datele noi apar aici.</div>
+  </div></section>
+
+  <section id="merch"><div class="wrap reveal">
+    <h2>Merch</h2>
+    <div class="card"><b data-ro="În curând" data-en="Coming soon">În curând</b><p class="muted" data-ro="Prima colecție GINIA este în pregătire." data-en="The first GINIA collection is on its way.">Prima colecție GINIA este în pregătire.</p></div>
+  </div></section>
+
+  <section id="press"><div class="wrap reveal">
+    <h2 data-ro="Presă" data-en="Press">Presă</h2>
+    <div class="row"><span class="y">2026</span><div><b>Vocea României</b><em>Pro TV</em></div></div>
+    <div class="row"><span class="y">2024</span><div><b>Românii au talent</b><em>Pro TV</em></div></div>
+    
+  </div></section>
+
+  <section id="contact"><div class="wrap reveal">
+    <h2>Contact</h2>
+    <div class="cols">
+      <form onsubmit="event.preventDefault();this.querySelector('button').textContent=document.documentElement.lang==='en'?'Draft form: not connected yet':'Formular de probă: încă neconectat'">
+        <select><option data-ro="Booking, concerte" data-en="Booking, concerts">Booking, concerte</option><option data-ro="Casting, film și teatru" data-en="Casting, film and theatre">Casting, film și teatru</option><option data-ro="Presă, interviuri" data-en="Press, interviews">Presă, interviuri</option></select>
+        <input placeholder="Nume / Name">
+        <input type="email" placeholder="Email">
+        <textarea placeholder="Mesaj / Message"></textarea>
+        <button class="btn main" type="submit" data-ro="Trimite" data-en="Send">Trimite</button>
+      </form>
+      <div>
+        <h3 style="margin-top:0" data-ro="Music Booking" data-en="Music Booking">Music Booking</h3>
+        <p><a href="tel:+40786950510">+40 786 950 510</a><br><a href="mailto:virginiarusu.actress@gmail.com">virginiarusu.actress@gmail.com</a></p>
+        <h3 data-ro="Acting / Casting" data-en="Acting / Casting">Acting / Casting</h3>
+        <p><a href="tel:+40786950510">+40 786 950 510</a><br><a href="mailto:virginiarusu.actress@gmail.com">virginiarusu.actress@gmail.com</a></p>
+        <p class="muted" style="margin-top:22px"><a href="https://instagram.com/ginia_official" target="_blank" rel="noopener">@ginia_official</a> · <span data-ro="București" data-en="Bucharest">București</span></p>
+      </div>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap">© GINIA · Virginia Rusu</div></footer>
+
+<script>
+  const t = document.querySelectorAll('[data-ro]');
+  const set = l => {
+    document.documentElement.lang = l;
+    t.forEach(e => { e.innerHTML = e.dataset[l] || e.dataset.ro; });
+    document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  };
+  document.querySelectorAll('.lang button').forEach(b => b.onclick = () => set(b.dataset.l));
+  try { set(localStorage.getItem('lang') || (navigator.language.startsWith('ro') ? 'ro' : 'en')); } catch (e) {}
+  // концерты берутся из shows.json: дата, город, площадка, ссылка на билеты (iaBilet и др.)
+  fetch('shows.json').then(r => r.json()).then(list => {
+    const now = new Date().toISOString().slice(0, 10);
+    const up = list.filter(s => s.date >= now).sort((a, b) => a.date.localeCompare(b.date));
+    if (!up.length) return;
+    document.getElementById('noshows').remove();
+    document.getElementById('shows').innerHTML = up.map(s =>
+      `<div class="row"><span class="y">${s.date.slice(8)}.${s.date.slice(5, 7)}</span><div><b>${s.city}</b><em>${s.venue}</em>${s.tickets ? `<a class="btn" style="margin-top:10px" href="${s.tickets}" target="_blank" rel="noopener">Tickets</a>` : ''}</div></div>`).join('');
+  }).catch(() => {});
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .08 });
+  document.querySelectorAll('.reveal').forEach(e => io.observe(e));
+</script>
+</body>
+</html>
