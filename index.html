@@ -141,7 +141,7 @@
     <div class="btns"><a class="btn" href="https://www.youtube.com/c/GiniaOfficial" target="_blank" rel="noopener">YouTube</a><a class="btn" href="https://open.spotify.com/artist/1giHQkT7XkpCarE8kyA6DL" target="_blank" rel="noopener">Spotify</a></div>
     <p class="muted" style="margin-top:22px" data-ro="Și peste 15 piese proprii lansate, cu videoclipuri oficiale pe YouTube și Spotify." data-en="Plus over 15 original tracks with official music videos on YouTube and Spotify.">Și peste 15 piese proprii lansate, cu videoclipuri oficiale pe YouTube și Spotify.</p>
     <h3 data-ro="Artist &amp; Editorial" data-en="Artist &amp; Editorial">Artist & Editorial</h3>
-    <div class="shots one"><div><img src="img/photo1.jpg" alt="GINIA" loading="lazy"></div></div>
+    <div class="shots" data-gallery="music"></div>
   </div></section>
 
   <section id="acting"><div class="wrap reveal">
@@ -165,6 +165,7 @@
       <div class="stat"><span data-ro="Abilități" data-en="Skills">Abilități</span><span data-ro="Canto (operă, jazz, estradă, popular), chitară, pian, compoziție muzicală, permis auto cat. B" data-en="Vocals (opera, jazz, pop, folk), guitar, piano, songwriting, driver’s licence (cat. B)">Canto (operă, jazz, estradă, popular), chitară, pian, compoziție muzicală, permis auto cat. B</span></div>
       <div class="stat"><span data-ro="Educație" data-en="Education">Educație</span><span data-ro="UNATC „I.L. Caragiale”, București — Actorie (2022–2026); Școala de Arte „Alexei Stârcea”, Chișinău (2016–2021)" data-en="UNATC “I.L. Caragiale”, Bucharest — BA in Acting (2022–2026); “Alexei Stârcea” School of Arts, Chișinău (2016–2021)">UNATC „I.L. Caragiale”, București — Actorie (2022–2026); Școala de Arte „Alexei Stârcea”, Chișinău (2016–2021)</span></div>
     </div></div>
+    <div class="shots" data-gallery="acting" style="margin-top:44px"></div>
     <div class="btns"><a class="btn" href="https://www.imdb.com/name/nm17801497/" target="_blank" rel="noopener">IMDb</a><a class="btn" href="https://www.filmmakers.eu/ro/actors/virginia-rusu" target="_blank" rel="noopener">Filmmakers Europe</a></div>
   </div></section>
 
@@ -189,11 +190,12 @@
   <section id="contact"><div class="wrap reveal">
     <h2>Contact</h2>
     <div class="cols">
-      <form onsubmit="event.preventDefault();this.querySelector('button').textContent=document.documentElement.lang==='en'?'Draft form: not connected yet':'Formular de probă: încă neconectat'">
-        <select><option data-ro="Booking, concerte" data-en="Booking, concerts">Booking, concerte</option><option data-ro="Casting, film și teatru" data-en="Casting, film and theatre">Casting, film și teatru</option><option data-ro="Presă, interviuri" data-en="Press, interviews">Presă, interviuri</option></select>
-        <input placeholder="Nume / Name">
-        <input type="email" placeholder="Email">
-        <textarea placeholder="Mesaj / Message"></textarea>
+      <form id="contact-form">
+        <select name="topic"><option value="Booking, concerte" data-ro="Booking, concerte" data-en="Booking, concerts">Booking, concerte</option><option value="Casting, film și teatru" data-ro="Casting, film și teatru" data-en="Casting, film and theatre">Casting, film și teatru</option><option value="Presă, interviuri" data-ro="Presă, interviuri" data-en="Press, interviews">Presă, interviuri</option></select>
+        <input name="name" placeholder="Nume / Name" required>
+        <input name="email" type="email" placeholder="Email" required>
+        <textarea name="message" placeholder="Mesaj / Message" required></textarea>
+        <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         <button class="btn main" type="submit" data-ro="Trimite" data-en="Send">Trimite</button>
       </form>
       <div>
@@ -227,6 +229,31 @@
     document.getElementById('shows').innerHTML = up.map(s =>
       `<div class="row"><span class="y">${s.date.slice(8)}.${s.date.slice(5, 7)}</span><div><b>${s.city}</b><em>${s.venue}</em>${s.tickets ? `<a class="btn" style="margin-top:10px" href="${s.tickets}" target="_blank" rel="noopener">Tickets</a>` : ''}</div></div>`).join('');
   }).catch(() => {});
+
+  // фото берутся из gallery.json: {section: music|acting, image, alt}
+  fetch('gallery.json').then(r => r.json()).then(items => {
+    document.querySelectorAll('[data-gallery]').forEach(box => {
+      const list = items.filter(i => i.section === box.dataset.gallery && i.image);
+      if (!list.length) { box.remove(); return; }
+      box.innerHTML = list.map(i => `<div><img src="${i.image}" alt="${(i.alt || '').replace(/"/g, '')}" loading="lazy"></div>`).join('');
+    });
+  }).catch(() => {});
+  // форма отправляет письмо на почту Virginia через FormSubmit (первое письмо нужно подтвердить)
+  const form = document.getElementById('contact-form');
+  if (form) form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = form.querySelector('button'), en = document.documentElement.lang === 'en';
+    if (form.website.value) return;
+    btn.disabled = true; btn.textContent = en ? 'Sending…' : 'Se trimite…';
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/virginiarusu.actress@gmail.com', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ topic: form.topic.value, name: form.name.value, email: form.email.value, message: form.message.value, _subject: 'Site: ' + form.topic.value, _captcha: 'false' })
+      });
+      if (!r.ok) throw 0;
+      form.reset(); btn.textContent = en ? 'Sent. Thank you!' : 'Trimis. Mulțumim!';
+    } catch (err) { btn.disabled = false; btn.textContent = en ? 'Could not send. Write by email.' : 'Nu s-a trimis. Scrie pe email.'; }
+  });
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), { threshold: .08 });
   document.querySelectorAll('.reveal').forEach(e => io.observe(e));
 </script>

@@ -1,0 +1,25 @@
+media:
+  input: img
+  output: /img
+content:
+  - name: shows
+    label: Concerte / Shows
+    type: file
+    path: shows.json
+    format: json
+    list: true
+    fields:
+      - { name: date, label: "Data (AAAA-LL-ZZ)", type: string }
+      - { name: city, label: Oraș / City, type: string }
+      - { name: venue, label: Locul / Venue, type: string }
+      - { name: tickets, label: Link bilete / Tickets URL, type: string }
+  - name: gallery
+    label: Fotografii / Photos
+    type: file
+    path: gallery.json
+    format: json
+    list: true
+    fields:
+      - { name: section, label: "Secțiune: music sau acting", type: string }
+      - { name: image, label: Imagine, type: image }
+      - { name: alt, label: Descriere, type: string }
